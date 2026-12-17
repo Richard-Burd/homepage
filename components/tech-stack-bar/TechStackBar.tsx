@@ -495,6 +495,16 @@ export default function TechStackBar({
   const tickEndX = isRtl ? tickStartX - LINK_LENGTH : tickStartX + LINK_LENGTH
   const itemLabelX = isRtl ? tickEndX - TICK_TEXT_GAP : tickEndX + TICK_TEXT_GAP
   const labelAnchor = isRtl ? 'end' : 'start'
+  /**
+   * Hovered tier-3 labels slide HOVER_GROW_PX away from the cursor, so the
+   * item needs a static hit area spanning the bar through the vacated strip;
+   * otherwise pointerleave/pointerenter fire in a loop as the label moves.
+   */
+  const itemHitStartX = isRtl ? itemLabelX - HOVER_GROW_PX : tier3X
+  const itemHitWidth = Math.abs(
+    itemLabelX + HOVER_GROW_PX * growDir - (isRtl ? tier3X + columnWidth : tier3X)
+  )
+  const itemHitMinHeight = itemLabelFontSize * 1.4
 
   const titleMidY = TITLE_SPACE / 2
   const titleElbow = elbowGeometry(tier1X, columnWidth, isRtl)
@@ -735,6 +745,17 @@ export default function TechStackBar({
                             }}
                             {...segmentPointer(hoverKey, slice)}
                           >
+                            <rect
+                              x={itemHitStartX}
+                              y={Math.min(
+                                item.y,
+                                item.midY - itemHitMinHeight / 2
+                              )}
+                              width={itemHitWidth}
+                              height={Math.max(item.height, itemHitMinHeight)}
+                              fill="none"
+                              pointerEvents="all"
+                            />
                             <motion.g
                               initial={{ opacity: 1 }}
                               animate={{
