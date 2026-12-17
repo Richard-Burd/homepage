@@ -24,6 +24,11 @@ const portfolioPairs = [
     preview: 'secret-adc-process-flow-preview.1.jpg',
     full: 'secret-adc-process-flow.1.jpg',
   },
+  {
+    id: 'tactical-targeting-map',
+    preview: 'secret-tactical-targeting-map-preview.1.jpg',
+    full: 'secret-tactical-targeting-map.1.jpg',
+  },
 ] as const
 
 export type PortfolioImage = {
